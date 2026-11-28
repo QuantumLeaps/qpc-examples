@@ -2074,7 +2074,7 @@
                 </option>
                 <option>
                     <name>IlinkTrustzoneImportLibraryOut</name>
-                    <state>###Unitialized###</state>
+                    <state>blinky-qk_import_lib.o</state>
                 </option>
                 <option>
                     <name>OILinkExtraOption</name>
@@ -3241,16 +3241,13 @@
             <data />
         </settings>
     </configuration>
-    <mfc>
-        <configuration>Release</configuration>
-    </mfc>
     <group>
         <name>Application</name>
         <file>
-            <name>$PROJ_DIR$\..\..\blinky.c</name>
+            <name>$PROJ_DIR$\..\..\app.h</name>
         </file>
         <file>
-            <name>$PROJ_DIR$\..\..\app.h</name>
+            <name>$PROJ_DIR$\..\..\blinky.c</name>
         </file>
         <file>
             <name>$PROJ_DIR$\..\bsp.c</name>

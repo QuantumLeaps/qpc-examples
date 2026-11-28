@@ -3,13 +3,15 @@ Testing Interrupt Preemption
 The BSP contains code for testing interrupt preemption. This code
 is based on the System Software Interrupt (SSI) capability of the
 TMS570 CPU. Specifically, the SSI interrupt has been used for this
-purpose. The BSP contains the ssi IRQ handler defined as follows:
+purpose. The BSP contains the ssi IRQ handler defined as follows
+(a plain C function, called through the IRQ dispatcher QF_IRQ_Handler()
+of the QK port):
 
-QK_IRQ_BEGIN(ssiTest)  /* System Software Interrupt for testing */
-    systemREG1->SSIF = 0x01; /* clear the SSI0 source */
-    QACTIVE_POST(AO_Table, Q_NEW(QEvt, MAX_PUB_SIG), /* for testing... */
-                 &l_ssiTest);
-QK_IRQ_END()
+void ssiTest(void) { // System Software Interrupt for testing
+    systemREG1->SSIF = 0x01U; // clear the SSI0 source
+    // for testing..
+    QACTIVE_POST(AO_Table, Q_NEW(QEvt, MAX_PUB_SIG), &l_ssiTest);
+}
 
 
 This handler posts an event to the AO_Table active object, which is

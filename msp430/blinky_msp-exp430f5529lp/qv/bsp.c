@@ -1,7 +1,7 @@
 //============================================================================
 // Product: "Blinky" on MSP-EXP430F5529LP, cooperative QV kernel
 //
-// Copyright (C) 2005-2026 Quantum Leaps, LLC. All rights reserved.
+// Copyright (C) 2005 Quantum Leaps, LLC. All rights reserved.
 //
 //                    Q u a n t u m  L e a P s
 //                    ------------------------

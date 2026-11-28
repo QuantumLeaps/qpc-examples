@@ -3361,10 +3361,13 @@
     <group>
         <name>QP_port</name>
         <file>
-            <name>$PROJ_DIR$\..\..\..\..\..\ports\arm-cm\qv\iar\qp_port.h</name>
+            <name>$PROJ_DIR$\..\..\..\..\..\ports\arm-cr\qv\iar\qv_port.c</name>
         </file>
         <file>
-            <name>$PROJ_DIR$\..\..\..\..\..\ports\arm-cm\qv\iar\qs_port.h</name>
+            <name>$PROJ_DIR$\..\..\..\..\..\ports\arm-cr\qv\iar\qp_port.h</name>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\..\..\..\..\..\ports\arm-cr\qv\iar\qs_port.h</name>
         </file>
     </group>
     <group>

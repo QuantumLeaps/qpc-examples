@@ -1,7 +1,7 @@
 ##############################################################################
 # Product: Makefile for QP/C on STM32 NUCLEO-F401RE, FreeRTOS kernel, GNU-ARM
 #
-# Copyright (C) 2005-2026 Quantum Leaps, LLC. All rights reserved.
+# Copyright (C) 2005 Quantum Leaps, LLC. All rights reserved.
 #
 #                    Q u a n t u m  L e a P s
 #                    ------------------------

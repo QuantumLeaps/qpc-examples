@@ -1,7 +1,7 @@
 //============================================================================
 // Product: "Blinky" on LAUCHXL2-TMS570LS12 board, preemptive QK kernel
 //
-// Copyright (C) 2005-2026 Quantum Leaps, LLC. All rights reserved.
+// Copyright (C) 2005 Quantum Leaps, LLC. All rights reserved.
 //
 //                    Q u a n t u m  L e a P s
 //                    ------------------------
@@ -100,26 +100,27 @@ void assert_failed(char const * const module, int_t const id) {
 }
 
 // ISRs used in the application ==============================================
-// CAUTION: ISRs MUST be both __stackless and __arm!
-QK_IRQ_BEGIN(rtiCompare0)
-
+// NOTE: the IRQ-type ISRs are plain C functions, called from the QP IRQ
+// dispatcher QF_IRQ_Handler() (QK port), see NOTE3
+void rtiCompare0(void); // prototype
+void rtiCompare0(void) {
     rtiREG1->INTFLAG = 1U;    // clear the interrupt source
     QTIMEEVT_TICK_X(0U, &l_rtiCompare0); // time events at rate 0
-QK_IRQ_END()
-
+}
 //............................................................................
-QK_IRQ_BEGIN(ssiTest)  // System Software Interrupt for testing
+void ssiTest(void); // prototype
+void ssiTest(void) { // System Software Interrupt for testing
     systemREG1->SSIF = 0x01U; // clear the SSI0 source
     // for testing..
     QACTIVE_POST(AO_Blinky, Q_NEW(QEvt, TIMEOUT_SIG), &l_ssiTest);
-QK_IRQ_END()
+}
 
 //............................................................................
 #ifdef Q_SPY
 // ISR for receiving bytes from the QSPY Back-End
 // NOTE: This ISR is "QP-unaware" meaning that it does not interact with
-// the QP and is not disabled. Such ISRs don't need to be defined with
-// QK_IRQ_BEGIN()/QK_IRQ_END().
+// the QP and is not disabled. Such ISRs are FIQ-type functions and do not
+// go through the QP IRQ dispatcher.
 
 #if defined __IAR_SYSTEMS_ICC__
     FIQ
@@ -326,3 +327,11 @@ void QS_onCommand(uint8_t cmdId,
 // of the LED is proportional to the frequency of invocations of the idle loop.
 // Please note that the LED is toggled with interrupts locked, so no interrupt
 // execution time contributes to the brightness of the User LED.
+//
+// NOTE3:
+// All IRQ-type interrupts go through the QP IRQ dispatcher QF_IRQ_Handler()
+// in the QP port (the IRQ exception vector in sys_intvecs.asm is
+// "b QF_IRQ_Handler"). The dispatcher reads the active VIM channel and calls
+// the ISR registered for it in the VIM RAM, which must be a plain C function
+// (no "interrupt" pragma or keyword). Therefore, the HALCoGen IRQ handlers
+// (such as rtiCompare0Interrupt() in rti.c) must not be used for IRQ channels.

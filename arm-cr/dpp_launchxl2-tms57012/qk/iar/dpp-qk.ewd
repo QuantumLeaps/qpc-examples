@@ -1313,11 +1313,11 @@
                 </option>
                 <option>
                     <name>TIPackageOverride</name>
-                    <state>0</state>
+                    <state>1</state>
                 </option>
                 <option>
                     <name>TIPackage</name>
-                    <state>C:\ti\iar\ccs_base</state>
+                    <state>C:\ti\ccs1281\ccs\ccs_base</state>
                 </option>
                 <option>
                     <name>BoardFile</name>

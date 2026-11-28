@@ -1,7 +1,7 @@
 //============================================================================
 // "Blinky" example
 //
-// Copyright (C) 2005-2026 Quantum Leaps, LLC. All rights reserved.
+// Copyright (C) 2005 Quantum Leaps, LLC. All rights reserved.
 //
 //                    Q u a n t u m  L e a P s
 //                    ------------------------
@@ -26,9 +26,9 @@
 // <www.state-machine.com/licensing>
 // <info@state-machine.com>
 //============================================================================
-#include "qpc.h"                 // QP/C real-time event framework
-#include "bsp.h"                 // Board Support Package
-#include "app.h"                 // Application interface
+#include "qpc.h"        // QP/C real-time event framework
+#include "bsp.h"        // Board Support Package
+#include "app.h"        // Application interface
 
 //Q_DEFINE_THIS_FILE
 
@@ -79,6 +79,8 @@ void XThr_ctor(void) {
 
 //............................................................................
 static void XThr_run(QXThread * const thr) {
+    Q_UNUSED_PAR(thr);
+
     // QS software tracing instrumentation (active only when Q_SPY is defined)
     QS_OBJ_DICTIONARY(XT_thr);
 

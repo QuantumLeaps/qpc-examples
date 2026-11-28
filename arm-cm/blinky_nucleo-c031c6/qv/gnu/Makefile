@@ -1,7 +1,7 @@
 ##############################################################################
 # Makefile for QP/C on NUCLEO-C031C6, QV kernel, GNU-ARM
 #
-# Copyright (C) 2005-2026 Quantum Leaps, LLC. All rights reserved.
+# Copyright (C) 2005 Quantum Leaps, LLC. All rights reserved.
 #
 #                    Q u a n t u m  L e a P s
 #                    ------------------------
@@ -185,12 +185,12 @@ ASFLAGS = $(ARM_CPU) $(ARM_FPU) $(ASM_CPU) $(ASM_FPU)
 CFLAGS = -c $(ARM_CPU) $(ARM_FPU) $(FLOAT_ABI) -mthumb -std=c11 -pedantic \
 	-Wall -Wextra -Wpedantic -Wsign-conversion \
 	-flto -ffunction-sections -fdata-sections \
-	-O0 $(INCLUDES) $(DEFINES) -DNDEBUG
+	-Os $(INCLUDES) $(DEFINES) -DNDEBUG
 
 CPPFLAGS = -c $(ARM_CPU) $(ARM_FPU) $(FLOAT_ABI) -mthumb -std=c++17 -pedantic \
 	-Wall -Wextra -Wpedantic -Wsign-conversion \
 	-flto -ffunction-sections -fdata-sections -fno-rtti -fno-exceptions \
-	-O0 $(INCLUDES) $(DEFINES) -DNDEBUG
+	-Os $(INCLUDES) $(DEFINES) -DNDEBUG
 
 LINKFLAGS += -flto
 

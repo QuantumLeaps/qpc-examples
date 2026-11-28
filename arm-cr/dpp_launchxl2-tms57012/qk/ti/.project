@@ -71,6 +71,11 @@
 			<locationURI>PARENT-2-PROJECT_LOC/philo.c</locationURI>
 		</link>
 		<link>
+			<name>qk_port.c</name>
+			<type>1</type>
+			<locationURI>PARENT-5-PROJECT_LOC/ports/arm-cr/qk/ti/qk_port.c</locationURI>
+		</link>
+		<link>
 			<name>table.c</name>
 			<type>1</type>
 			<locationURI>PARENT-2-PROJECT_LOC/table.c</locationURI>
